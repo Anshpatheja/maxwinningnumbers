@@ -169,7 +169,7 @@
     var textLines = [];
     var delay = 0;
     lines.forEach(function (line, li) {
-      html += '<div class="line-row"><span class="line-num">Line ' + (li + 1) + '</span><span class="balls" style="margin:0">'
+      html += '<div class="line-row">' + (lines.length > 1 ? '<span class="line-num">Line ' + (li + 1) + '</span>' : '') + '<span class="balls" style="margin:0">'
         + line.nums.map(function (n) { var d = delay; delay += 90; return ball(n, null, d); }).join('')
         + ((cfg.grand || cfg.bonus)
           ? '<span class="bonus-wrap"><span class="bonus-plus" aria-hidden="true">+</span><span class="bonus-ball-col">'

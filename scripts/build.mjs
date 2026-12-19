@@ -71,10 +71,10 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 <header class="site"><div class="wrap">
 <a class="logo" href="/">Max<span>Winning</span>Numbers</a>
 <nav class="main">
-<a href="/lotto-max-winning-numbers/">Lotto Max</a>
-<a href="/lotto-6-49-winning-numbers/">Lotto 6/49</a>
-<a href="/daily-grand-winning-numbers/">Daily Grand</a>
-<a href="/#generators">Generators</a>
+<a class="game-btn" href="/lotto-max-winning-numbers/">Lotto Max</a>
+<a class="game-btn" href="/lotto-6-49-winning-numbers/">Lotto 6/49</a>
+<a class="game-btn" href="/daily-grand-winning-numbers/">Daily Grand</a>
+<a class="game-btn" href="/#generators">🎲 Generators</a>
 <a href="/about/">About</a>
 <a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
 </nav>
@@ -98,10 +98,10 @@ ${body}
 const adSlot = (label) => `<!-- AdSense slot: ${label} --><div class="ad-slot" aria-hidden="true">Advertisement</div>`;
 
 function generatorBlock(game) {
-  const cfg = { id: game.id, name: game.name, pick: game.pick, pool: game.pool, lines: game.lines, bonus: !!game.bonus, grand: !!game.grand, goldBall: !!game.goldBall };
+  const cfg = { id: game.id, name: game.name, pick: game.pick, pool: game.pool, lines: 1, bonus: !!game.bonus, grand: !!game.grand, goldBall: !!game.goldBall };
   return `<section class="card" id="generator" data-config='${JSON.stringify(cfg)}'>
 <h2>${esc(game.name)} Number Generator</h2>
-<p>Fresh ${esc(game.name)} numbers that have <strong>never been drawn before</strong> — every set is checked against ${data[game.id].draws.length.toLocaleString('en-CA')} past draws in our history (${esc(game.historySince)}). Secure random selection, ${game.pick} numbers from 1 to ${game.pool}${game.grand ? ' plus a Grand Number from 1 to 7' : ''}, in ticket format (${game.lines} line${game.lines > 1 ? 's' : ''} per ${game.price} play).</p>
+<p>Fresh ${esc(game.name)} numbers that have <strong>never been drawn before</strong> — every set is checked against ${data[game.id].draws.length.toLocaleString('en-CA')} past draws in our history (${esc(game.historySince)}). Secure random selection, ${game.pick} numbers from 1 to ${game.pool}${game.grand ? ' plus a Grand Number from 1 to 7' : ''}, one fresh line at a time (a real ${game.price} ticket gives you ${game.lines} line${game.lines > 1 ? 's' : ''} — tap again for another).</p>
 <div id="gen-output" aria-live="polite"><p class="meta">Loading…</p></div>
 <p class="meta" id="gen-cheer"></p>
 <div class="btnrow">
@@ -146,9 +146,9 @@ function otherGames(current) {
   return `<h2>More Canadian Lottery Winning Numbers</h2><div class="grid">`
     + GAMES.filter((g) => g.id !== current.id).map((g) => {
       const [date, nums, bonus] = latest(g);
-      return `<div class="game-card reveal" style="--gc:${GAME_COLOURS[g.id] || '#f5b921'}"><h3><a href="/${g.id}-winning-numbers/">${esc(g.name)} Winning Numbers</a></h3>
+      return `<div class="game-card reveal" style="--gc:${GAME_COLOURS[g.id] || '#f5b921'}"><h3><a class="game-btn game-btn-lg" href="/${g.id}-winning-numbers/">${esc(g.name)} Winning Numbers</a></h3>
 <p class="meta">Latest: ${shortDate(date)} · Draws ${esc(g.drawDaysLabel)}</p>${balls(nums, bonus, g)}
-<p><a href="/${g.id}-generator/">${esc(g.name)} generator →</a></p></div>`;
+<p class="btnrow"><a class="game-btn" href="/${g.id}-generator/">🎲 ${esc(g.name)} generator</a></p></div>`;
     }).join('') + `</div>`;
 }
 
@@ -167,10 +167,10 @@ async function writePage(urlPath, html) {
   const cards = GAMES.map((g) => {
     const [date, nums, bonus] = latest(g);
     return `<div class="game-card reveal" style="--gc:${GAME_COLOURS[g.id] || '#f5b921'}"><span class="badge">${esc(g.region)}</span>
-<h3><a href="/${g.id}-winning-numbers/">${esc(g.name)} Winning Numbers</a></h3>
+<h3><a class="game-btn game-btn-lg" href="/${g.id}-winning-numbers/">${esc(g.name)} Winning Numbers</a></h3>
 <p class="meta">Latest draw: ${fmtDate(date)}<br>Next draw: ${fmtDate(nextDraw(g))}</p>
 ${balls(nums, bonus, g)}
-<p><a href="/${g.id}-winning-numbers/">Results &amp; past draws</a> · <a href="/${g.id}-generator/">Fresh number generator</a></p></div>`;
+<p class="btnrow"><a class="game-btn" href="/${g.id}-winning-numbers/">📜 Results &amp; past draws</a><a class="game-btn" href="/${g.id}-generator/">🎲 Fresh number generator</a></p></div>`;
   }).join('');
   const sparkles = Array.from({ length: 26 }, (_, i) => {
     const left = (i * 37 + 11) % 100, top = (i * 53 + 7) % 100, size = 3 + (i % 4);
@@ -193,7 +193,7 @@ ${adSlot('homepage-mid')}
 <section class="card reveal" id="generators"><h2>🎲 How Our Fresh Number Generators Work</h2>
 <p>Most generators just spit out random numbers — including sets that already won. Ours check every generated set against the complete recorded history of that game and throw out anything that has ever been drawn. Your numbers are always a combination that has never come up in real life.</p>
 <p>Honest odds note: this does not improve your chance of winning. Every combination is equally likely in every draw, whether it won before or not. It's for players who simply prefer fresh, never-drawn numbers.</p>
-<p>${GAMES.map((g) => `<a href="/${g.id}-generator/">${esc(g.name)} generator</a>`).join(' · ')}</p></section>
+<p class="btnrow">${GAMES.map((g) => `<a class="game-btn" href="/${g.id}-generator/">🎲 ${esc(g.name)}</a>`).join('')}</p></section>
 <section class="faq reveal"><h2>Frequently Asked Questions</h2>
 <details><summary>When are the winning numbers updated?</summary><p>Results are updated automatically after every draw. Lotto Max draws Tuesday and Friday, Lotto 6/49 Wednesday and Saturday, and Daily Grand Monday and Thursday, all in the evening (around 10:30 p.m. ET).</p></details>
 <details><summary>Can the generator predict winning numbers?</summary><p>No. Lottery draws are random and independently audited. No generator, pattern or system can predict them. Our generator only guarantees your set has never been drawn before.</p></details>
@@ -254,7 +254,7 @@ ${adSlot(game.id + '-gen')}
 <section class="card"><h2>Latest ${esc(game.name)} Winning Numbers</h2>
 <p class="meta">${fmtDate(date)} · Next draw ${fmtDate(nextDraw(game))}</p>
 ${balls(nums, bonus, game)}
-<p><a href="/${game.id}-winning-numbers/">See past ${esc(game.name)} results, hot/cold stats and how to play →</a></p></section>
+<p class="btnrow"><a class="game-btn" href="/${game.id}-winning-numbers/">📜 Past ${esc(game.name)} results, hot/cold stats &amp; how to play</a></p></section>
 ${otherGames(game)}`;
   await writePage(`${game.id}-generator`, layout({
     title: `${game.name} Number Generator — Fresh Numbers That Never Won Before`,
