@@ -83,7 +83,7 @@ function layout({ title, desc, canonical, body, schema }) {
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 <!-- TODO(Ansh) Google Search Console: Domain property + DNS TXT in Cloudflare is preferred (no tag needed). If using URL-prefix instead, paste the verification meta tag here. -->
 <!-- TODO(Ansh) Analytics: either enable Cloudflare Web Analytics in the Cloudflare dashboard (no code needed), or paste your GA4 gtag.js snippet here with your real Measurement ID. Do not invent an ID. -->
-<!-- TODO(Ansh) AdSense: paste the AdSense script tag here after approval, with your real publisher ID. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1891085424038502" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -446,6 +446,6 @@ await writeFile(path.join(ROOT, 'manifest.webmanifest'), JSON.stringify({
   ],
 }, null, 2) + '\n');
 await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
-await writeFile(path.join(ROOT, 'ads.txt'), `# Add your Google AdSense publisher line here after approval, e.g.:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n`);
+await writeFile(path.join(ROOT, 'ads.txt'), `google.com, pub-1891085424038502, DIRECT, f08c47fec0942fa0\n`);
 
 console.log(`Built ${urls.length} pages. Total draws across games: ${totalDraws}`);
