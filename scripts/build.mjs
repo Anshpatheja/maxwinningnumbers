@@ -49,6 +49,7 @@ function chips(nums, bonus, game) {
 }
 
 function layout({ title, desc, canonical, body, schema }) {
+  const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   return `<!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -56,16 +57,33 @@ function layout({ title, desc, canonical, body, schema }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${SITE.domain}${canonical}">
+<link rel="alternate" hreflang="en-CA" href="${SITE.domain}${canonical}">
+<link rel="alternate" hreflang="x-default" href="${SITE.domain}${canonical}">
+<meta name="theme-color" content="#0b1020">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE.domain}${canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE.name}">
+<meta property="og:locale" content="en_CA">
+<meta property="og:image" content="${SITE.domain}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MaxWinningNumbers.com — Canadian lottery winning numbers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE.domain}/assets/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23f5b921'/><text x='50' y='66' font-size='52' font-weight='bold' text-anchor='middle' fill='%23231a00'>7</text></svg>">
-${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
-<!-- AdSense: paste the AdSense script tag here after approval. -->
+${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
+<!-- TODO(Ansh) Google Search Console: Domain property + DNS TXT in Cloudflare is preferred (no tag needed). If using URL-prefix instead, paste the verification meta tag here. -->
+<!-- TODO(Ansh) Analytics: either enable Cloudflare Web Analytics in the Cloudflare dashboard (no code needed), or paste your GA4 gtag.js snippet here with your real Measurement ID. Do not invent an ID. -->
+<!-- TODO(Ansh) AdSense: paste the AdSense script tag here after approval, with your real publisher ID. -->
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -74,7 +92,7 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 <a class="game-btn" href="/lotto-max-winning-numbers/">Lotto Max</a>
 <a class="game-btn" href="/lotto-6-49-winning-numbers/">Lotto 6/49</a>
 <a class="game-btn" href="/daily-grand-winning-numbers/">Daily Grand</a>
-<a class="game-btn" href="/#generators">🎲 Generators</a>
+<a class="game-btn" href="/generators/">🎲 Generators</a>
 <a href="/about/">About</a>
 <a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
 </nav>
@@ -84,12 +102,13 @@ ${body}
 </div></main>
 <footer class="site"><div class="wrap">
 <nav>
-<a href="/">Home</a><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a><a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
+<a href="/">Home</a><a href="/generators/">Generators</a><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Responsible Play</a><a href="/contact/">Contact</a><a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
 </nav>
 <p><strong>Unofficial site.</strong> MaxWinningNumbers.com is an independent informational website. It is not affiliated with, endorsed by, or connected to OLG, the Interprovincial Lottery Corporation, BCLC, WCLC, Loto-Québec, Atlantic Lottery, or any lottery operator. Game names are used for identification only. Always verify winning numbers with the official lottery operator before claiming a prize. We do not sell lottery tickets.</p>
 <p>19+ only (18+ in some provinces). Play responsibly — lottery games are entertainment, not a way to make money. If gambling stops being fun, visit <a href="https://www.responsiblegambling.org" rel="noopener">responsiblegambling.org</a> for help.</p>
 <p>© ${new Date().getFullYear()} MaxWinningNumbers.com</p>
 </div></footer>
+<div id="cookie-note" class="cookie-note" hidden><p>🍪 We use cookies for ads and analytics to keep this site free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p><button class="btn secondary" id="cookie-ok" type="button">Got it</button></div>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>`;
@@ -152,6 +171,22 @@ function otherGames(current) {
     }).join('') + `</div>`;
 }
 
+const orgSchema = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name,
+  url: SITE.domain + '/', logo: SITE.domain + '/assets/icon-512.png',
+  description: 'Independent Canadian lottery winning numbers, past results and fresh number generators that never repeat a past winning set.',
+};
+const websiteSchema = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name,
+  url: SITE.domain + '/', inLanguage: 'en-CA', publisher: { '@type': 'Organization', name: SITE.name },
+};
+function breadcrumbSchema(crumbs) {
+  return {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.domain + url })),
+  };
+}
+
 function faqSchema(items) {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 }
@@ -181,7 +216,7 @@ ${balls(nums, bonus, g)}
 <h1>🎰 Canadian Lottery Winning Numbers &amp; Fresh Number Generators</h1>
 <p class="lede">Latest winning numbers for Lotto Max, Lotto 6/49, Daily Grand and provincial draws across Canada — plus generators that only give you numbers that have <strong>never won before</strong>, checked against ${totalDraws.toLocaleString('en-CA')} past draws. Fingers crossed! 🤞</p>
 <div class="hero-balls" aria-hidden="true">${heroBalls}</div>
-<div class="hero-cta"><a class="btn lucky" href="/lotto-max-generator/">🎲 Try the Lotto Max lucky dip</a><a class="btn secondary" href="#generators">All generators</a></div>
+<div class="hero-cta"><a class="btn lucky" href="/lotto-max-generator/">🎲 Try the Lotto Max lucky dip</a><a class="btn secondary" href="/generators/">All generators</a></div>
 </section>
 <section class="card lucky-day reveal"><span class="ball big-ball c0" id="lucky-number">?</span>
 <div><h2>🍀 Lucky Number of the Day</h2>
@@ -203,10 +238,10 @@ ${adSlot('homepage-mid')}
     title: 'Canadian Lottery Winning Numbers & Fresh Number Generators | MaxWinningNumbers',
     desc: 'Latest Lotto Max, Lotto 6/49, Daily Grand and provincial winning numbers, past results, hot/cold stats and generators that never repeat a past winning set.',
     canonical: '/', body,
-    schema: faqSchema([
+    schema: [websiteSchema, orgSchema, faqSchema([
       ['When are the winning numbers updated?', 'Results are updated automatically after every draw. Lotto Max draws Tuesday and Friday, Lotto 6/49 Wednesday and Saturday, Daily Grand Monday and Thursday, around 10:30 p.m. ET.'],
       ['Can the generator predict winning numbers?', 'No. Lottery draws are random and independently audited. Our generator only guarantees your set has never been drawn before.'],
-    ]),
+    ])],
   }));
 }
 
@@ -243,7 +278,8 @@ ${otherGames(game)}`;
   await writePage(`${game.id}-winning-numbers`, layout({
     title: `${game.name} Winning Numbers — Latest Results & Past Draws`,
     desc: `Latest ${game.name} winning numbers (${shortDate(date)}: ${nums.join(', ')}${bonus != null ? ' + ' + game.bonusLabel + ' ' + bonus : ''}), past results, hot/cold numbers and a fresh number generator.`,
-    canonical: `/${game.id}-winning-numbers/`, body, schema: faqSchema(faqs),
+    canonical: `/${game.id}-winning-numbers/`, body,
+    schema: [breadcrumbSchema([['Home', '/'], [`${game.name} Winning Numbers`, `/${game.id}-winning-numbers/`]]), faqSchema(faqs)],
   }));
 
   const genBody = `<p class="meta"><a href="/">Home</a> › <a href="/${game.id}-winning-numbers/">${esc(game.name)} Winning Numbers</a> › Generator</p>
@@ -260,6 +296,29 @@ ${otherGames(game)}`;
     title: `${game.name} Number Generator — Fresh Numbers That Never Won Before`,
     desc: `Free ${game.name} number generator. Secure random ${game.pick}/${game.pool} picks checked against ${count.toLocaleString('en-CA')} past draws so your numbers have never won before.`,
     canonical: `/${game.id}-generator/`, body: genBody,
+    schema: breadcrumbSchema([['Home', '/'], [`${game.name} Winning Numbers`, `/${game.id}-winning-numbers/`], [`${game.name} Generator`, `/${game.id}-generator/`]]),
+  }));
+}
+
+// ---- Generators hub ----
+{
+  const cards = GAMES.map((g) => `<div class="game-card reveal" style="--gc:${GAME_COLOURS[g.id] || '#f5b921'}"><span class="badge">${esc(g.region)}</span>
+<h3><a class="game-btn game-btn-lg" href="/${g.id}-generator/">🎲 ${esc(g.name)} Generator</a></h3>
+<p class="meta">Pick ${g.pick} from 1–${g.pool}${g.grand ? ' + Grand Number 1–7' : g.bonus ? ' + Bonus' : ''} · Draws ${esc(g.drawDaysLabel)} · ${g.price} per play<br>Checked against ${data[g.id].draws.length.toLocaleString('en-CA')} past draws</p>
+<p class="btnrow"><a class="game-btn" href="/${g.id}-winning-numbers/">📜 ${esc(g.name)} winning numbers</a></p></div>`).join('');
+  await writePage('generators', layout({
+    title: 'Canadian Lottery Number Generators — Fresh Numbers That Never Won | MaxWinningNumbers',
+    desc: 'Free number generators for Lotto Max, Lotto 6/49, Daily Grand and provincial games. Every set is checked against past draws so your numbers have never won before.',
+    canonical: '/generators/',
+    schema: breadcrumbSchema([['Home', '/'], ['Generators', '/generators/']]),
+    body: `<p class="meta"><a href="/">Home</a> › Generators</p>
+<h1>🎲 Canadian Lottery Number Generators</h1>
+<p class="lede">One lucky dip per game — secure random numbers checked against ${totalDraws.toLocaleString('en-CA')} past draws. If a set has ever won before, it's thrown out and redrawn.</p>
+${adSlot('generators-top')}
+<div class="grid">${cards}</div>
+<section class="card reveal"><h2>How the fresh-number rule works</h2>
+<p>Most generators can hand you a set that already won. Ours load the recorded history of each game, generate a set with secure random selection, and reject it if it exactly matches any past winning set. Repeats of your own generated picks are allowed — only real past winners are blocked.</p>
+<p class="meta">Honest odds note: excluding past winners does not improve your chance of winning. Every combination is equally likely in every draw. 19+ (18+ in some provinces) — play responsibly.</p></section>`,
   }));
 }
 
@@ -284,7 +343,9 @@ await writePage('privacy-policy', layout({
 <h2>What we collect</h2>
 <p>MaxWinningNumbers.com does not require an account and does not ask for personal information to use the results pages or generators. Numbers you generate are created in your browser and are not sent to us.</p>
 <h2>Cookies and advertising</h2>
-<p>We may use Google AdSense to show ads. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>. We may also use privacy-respecting analytics to count page views in aggregate.</p>
+<p>We may use Google AdSense to show ads. Google and its partners may use cookies to serve ads based on your visits to this and other websites, including personalized advertising. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>, and learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. A small cookie notice on this site lets you acknowledge cookie use; your choice is stored only in your browser.</p>
+<h2>Analytics</h2>
+<p>We may use privacy-respecting analytics (such as Cloudflare Web Analytics or Google Analytics) to count page views and understand which games people check, in aggregate. Analytics data is not used to identify you personally.</p>
 <h2>Third-party links</h2>
 <p>Links to lottery operators and responsible-gambling resources go to third-party sites with their own privacy policies.</p>
 <h2>Contact</h2>
@@ -335,20 +396,55 @@ await writePage('tip', layout({
 <p><a href="/lotto-max-generator/">🎲 Back to the lucky dip</a> · <a href="/">Latest winning numbers</a></p></section>`,
 }));
 
+await writePage('terms', layout({
+  title: 'Terms of Use & Responsible Play | MaxWinningNumbers.com',
+  desc: 'Terms of use and responsible-play information for MaxWinningNumbers.com, an independent Canadian lottery results site.',
+  canonical: '/terms/',
+  schema: breadcrumbSchema([['Home', '/'], ['Terms & Responsible Play', '/terms/']]),
+  body: `<h1>Terms of Use &amp; Responsible Play</h1>
+<p class="meta">Last updated: ${shortDate(new Date().toISOString().slice(0, 10))}</p>
+<h2>Informational site only</h2>
+<p>MaxWinningNumbers.com publishes lottery results and number generators for information and entertainment. We do not sell lottery tickets, operate draws, check tickets, or pay prizes. This site is not affiliated with, endorsed by, or connected to OLG, the Interprovincial Lottery Corporation, BCLC, WCLC, Loto-Québec, Atlantic Lottery, or any lottery operator. Game names are used for identification only.</p>
+<h2>Accuracy</h2>
+<p>We work to keep results accurate and updated after every draw, but errors can happen. Always verify winning numbers with the official lottery operator before claiming a prize. We are not responsible for losses from relying on information on this site.</p>
+<h2>No prediction, no edge</h2>
+<p>Lottery draws are random and independently audited. Our generators only guarantee a set has never been drawn before; that does not improve the odds. Every combination is equally likely in every draw.</p>
+<h2>Age and responsible play</h2>
+<p>You must be 19+ to play lottery games in most of Canada (18+ in some provinces). Lottery games are entertainment, not a way to make money. Set a budget, never chase losses, and take breaks. If gambling stops being fun — for you or someone you know — visit <a href="https://www.responsiblegambling.org" rel="noopener">responsiblegambling.org</a> or contact your provincial responsible-gambling helpline for free, confidential help.</p>
+<h2>Advertising and tips</h2>
+<p>This site may show advertising (such as Google AdSense) and accept optional tips. Tips are voluntary, non-refundable gifts of support; they never buy better numbers or any advantage.</p>
+<p>Questions: see our <a href="/contact/">contact page</a>.</p>`,
+}));
+
 await writeFile(path.join(ROOT, '404.html'), layout({
   title: 'Page Not Found | MaxWinningNumbers.com',
   desc: 'The page you are looking for does not exist.',
   canonical: '/404.html',
-  body: `<h1>Page not found</h1><p>That page doesn't exist. Try the <a href="/">homepage</a> for the latest winning numbers.</p>`,
+  body: `<h1>🎱 Page not found</h1><p class="lede">That number didn't come up. Try one of these instead:</p>
+<p class="btnrow"><a class="game-btn game-btn-lg" href="/">🏆 Latest winning numbers</a><a class="game-btn game-btn-lg" href="/lotto-max-winning-numbers/">Lotto Max</a><a class="game-btn game-btn-lg" href="/lotto-6-49-winning-numbers/">Lotto 6/49</a><a class="game-btn game-btn-lg" href="/generators/">🎲 All generators</a></p>`,
 }));
 
 // ---- sitemap + robots + ads.txt ----
-const urls = ['/', '/about/', '/privacy-policy/', '/contact/', '/tip/',
+const today = new Date().toISOString().slice(0, 10);
+const lastmodFor = (u) => {
+  const g = GAMES.find((x) => u.startsWith(`/${x.id}-`));
+  return g ? latest(g)[0] : today;
+};
+const urls = ['/', '/generators/', '/about/', '/privacy-policy/', '/terms/', '/contact/', '/tip/',
   ...GAMES.flatMap((g) => [`/${g.id}-winning-numbers/`, `/${g.id}-generator/`])];
 await writeFile(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
-  + urls.map((u) => `<url><loc>${SITE.domain}${u}</loc><changefreq>${u === '/' || u.includes('winning-numbers') ? 'daily' : 'weekly'}</changefreq></url>`).join('\n')
+  + urls.map((u) => `<url><loc>${SITE.domain}${u}</loc><lastmod>${lastmodFor(u)}</lastmod><changefreq>${u === '/' || u.includes('winning-numbers') ? 'daily' : 'weekly'}</changefreq></url>`).join('\n')
   + `\n</urlset>\n`);
+await writeFile(path.join(ROOT, 'manifest.webmanifest'), JSON.stringify({
+  name: 'MaxWinningNumbers.com', short_name: 'MaxWinningNumbers',
+  description: SITE.tagline, start_url: '/', display: 'standalone',
+  background_color: '#0b1020', theme_color: '#0b1020',
+  icons: [
+    { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' },
+  ],
+}, null, 2) + '\n');
 await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
 await writeFile(path.join(ROOT, 'ads.txt'), `# Add your Google AdSense publisher line here after approval, e.g.:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n`);
 

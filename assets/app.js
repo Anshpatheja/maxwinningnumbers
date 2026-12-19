@@ -223,3 +223,16 @@
     });
   });
 })();
+
+// Lightweight cookie notice (acknowledgement stored locally only).
+(function () {
+  try {
+    var note = document.getElementById('cookie-note');
+    if (!note || localStorage.getItem('mwn-cookie-ok')) return;
+    note.hidden = false;
+    document.getElementById('cookie-ok').addEventListener('click', function () {
+      localStorage.setItem('mwn-cookie-ok', '1');
+      note.hidden = true;
+    });
+  } catch (e) { /* private mode etc. — stay silent */ }
+})();

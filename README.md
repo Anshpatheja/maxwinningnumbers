@@ -57,14 +57,33 @@ npx serve .                       # or any static server
    if pushes fail, check repo Settings → Actions → General →
    Workflow permissions → "Read and write permissions".)
 
-## Monetization (AdSense) checklist
+## Earning checklist (SEO → traffic → ads)
 
-1. Let the site run and get indexed first (submit `sitemap.xml` in
-   Google Search Console).
-2. Apply at google.com/adsense with the custom domain.
-3. After approval: paste the AdSense script into `scripts/build.mjs`
-   (marked comment in `<head>`), replace the `.ad-slot` placeholders with
-   real ad units, put your publisher line in `ads.txt`, rebuild, push.
+Code-side SEO is done: unique titles/descriptions, canonicals, hreflang
+en-CA, Open Graph/Twitter cards + og-image, favicon/apple-touch-icon/web
+manifest, WebSite+Organization+FAQ+Breadcrumb JSON-LD, sitemap with
+lastmod, robots.txt, /generators/ hub, /terms/ + privacy policy covering
+cookies/AdSense/analytics, lightweight cookie notice, commented
+AdSense/analytics/Search Console slots in `scripts/build.mjs` `<head>`.
+
+Owner-only steps:
+1. **Google Search Console** (search.google.com/search-console): add a
+   **Domain** property `maxwinningnumbers.com`, copy the DNS TXT record
+   Google gives you into Cloudflare DNS (dashboard → domain → DNS → Add
+   record, type TXT), verify, then Sitemaps → submit
+   `https://maxwinningnumbers.com/sitemap.xml`.
+2. **Analytics**: Cloudflare dashboard → Web Analytics → enable for the
+   domain (no code), or create a GA4 property and paste the gtag snippet
+   at the marked TODO in `scripts/build.mjs`, rebuild, push.
+3. **AdSense**: let the site get indexed/traffic first, then apply at
+   google.com/adsense with the custom domain. After approval: paste the
+   AdSense script at the marked TODO in `scripts/build.mjs`, replace
+   `.ad-slot` placeholders with real ad units, put the real publisher
+   line in `ads.txt` (format in the file), rebuild, push.
+4. **Tips**: create buymeacoffee.com account, send the link to Chotuu to
+   wire into `/tip/` (placeholders marked in `scripts/build.mjs`).
+5. **www redirect**: in Cloudflare, redirect www → apex (Rules →
+   Redirect Rules) so one canonical host serves everything.
 
 ## Notes
 
