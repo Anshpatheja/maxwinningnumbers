@@ -36,14 +36,16 @@ const ballColour = (n) => 'c' + (n % 7);
 function balls(nums, bonus, game, small = false) {
   let h = nums.map((n) => `<span class="ball ${ballColour(n)}">${n}</span>`).join('');
   if (bonus != null) {
-    h += `<span class="ball-label">${esc(game.bonusLabel)}</span><span class="ball ${game.grand ? 'grand' : 'bonus'}">${bonus}</span>`;
+    const label = game.grand ? 'Grand' : 'Bonus';
+    h += `<span class="bonus-wrap"><span class="bonus-plus" aria-hidden="true">+</span><span class="bonus-ball-col"><span class="ball ${game.grand ? 'grand' : 'bonus'}" title="${esc(game.bonusLabel)} ${bonus}">${bonus}</span><span class="ball-label bonus-label">★ ${label}</span></span></span>`;
   }
   return `<div class="balls">${h}</div>`;
 }
 
-function chips(nums, bonus) {
+function chips(nums, bonus, game) {
+  const label = game && game.grand ? 'Grand Number' : 'Bonus';
   return nums.map((n) => `<span class="num-chip">${n}</span>`).join(' ')
-    + (bonus != null ? ` <span class="num-chip bonus">${bonus}</span>` : '');
+    + (bonus != null ? ` <span class="num-chip bonus" title="${label} ${bonus}">★ ${bonus}</span>` : '');
 }
 
 function layout({ title, desc, canonical, body, schema }) {
@@ -96,7 +98,7 @@ ${body}
 const adSlot = (label) => `<!-- AdSense slot: ${label} --><div class="ad-slot" aria-hidden="true">Advertisement</div>`;
 
 function generatorBlock(game) {
-  const cfg = { id: game.id, name: game.name, pick: game.pick, pool: game.pool, lines: game.lines, grand: !!game.grand, goldBall: !!game.goldBall };
+  const cfg = { id: game.id, name: game.name, pick: game.pick, pool: game.pool, lines: game.lines, bonus: !!game.bonus, grand: !!game.grand, goldBall: !!game.goldBall };
   return `<section class="card" id="generator" data-config='${JSON.stringify(cfg)}'>
 <h2>${esc(game.name)} Number Generator</h2>
 <p>Fresh ${esc(game.name)} numbers that have <strong>never been drawn before</strong> — every set is checked against ${data[game.id].draws.length.toLocaleString('en-CA')} past draws in our history (${esc(game.historySince)}). Secure random selection, ${game.pick} numbers from 1 to ${game.pool}${game.grand ? ' plus a Grand Number from 1 to 7' : ''}, in ticket format (${game.lines} line${game.lines > 1 ? 's' : ''} per ${game.price} play).</p>
@@ -136,7 +138,7 @@ ${row('⏳ Most overdue', overdue, (a) => a.map((n) => `${n} last seen ${lastSee
 
 function resultsTable(game, count = 50) {
   const rows = data[game.id].draws.slice(-count).reverse()
-    .map(([date, nums, bonus]) => `<tr><td>${shortDate(date)}</td><td>${chips(nums, bonus)}</td></tr>`).join('\n');
+    .map(([date, nums, bonus]) => `<tr><td>${shortDate(date)}</td><td>${chips(nums, bonus, game)}</td></tr>`).join('\n');
   return `<table class="results"><thead><tr><th>Draw date</th><th>Winning numbers${game.bonus || game.grand ? ' + ' + esc(game.bonusLabel) : ''}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 

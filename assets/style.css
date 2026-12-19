@@ -38,8 +38,8 @@ h3{font-size:1.1rem;margin:1.2em 0 .4em}
 .game-card h3{margin-top:0}
 .balls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .ball{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#c9d4ff 55%,#8fa3e8);color:#101736;font-weight:800;font-size:1.05rem;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.15)}
-.ball.bonus{background:radial-gradient(circle at 32% 30%,#ffe9a8,var(--accent) 60%,#c98f0a);color:#231a00}
-.ball.grand{background:radial-gradient(circle at 32% 30%,#b8fff3,var(--accent2) 60%,#0f766e);color:#04211c}
+.ball.bonus{background:radial-gradient(circle at 32% 30%,#fff3c4,#ffd75e 45%,#f5b921 70%,#c98f0a);color:#231a00;box-shadow:0 0 0 3px #fff3c4,0 0 14px rgba(245,185,33,.85),0 3px 8px rgba(0,0,0,.45)}
+.ball.grand{background:radial-gradient(circle at 32% 30%,#d9fff7,#5eead4 45%,var(--accent2) 70%,#0f766e);color:#04211c;box-shadow:0 0 0 3px #d9fff7,0 0 14px rgba(45,212,191,.85),0 3px 8px rgba(0,0,0,.45)}
 .ball.c0{background:radial-gradient(circle at 32% 30%,#fff,#fef08a 55%,#facc15);color:#422006}
 .ball.c1{background:radial-gradient(circle at 32% 30%,#fff,#fbcfe8 55%,#f472b6);color:#4a0e2e}
 .ball.c2{background:radial-gradient(circle at 32% 30%,#fff,#bae6fd 55%,#38bdf8);color:#082f49}
@@ -50,6 +50,10 @@ h3{font-size:1.1rem;margin:1.2em 0 .4em}
 .ball.pop{animation:ballPop .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes ballPop{0%{transform:translateY(-46px) scale(.4);opacity:0}55%{transform:translateY(4px) scale(1.12);opacity:1}75%{transform:translateY(-6px) scale(.96)}100%{transform:translateY(0) scale(1);opacity:1}}
 .ball-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.bonus-wrap{display:inline-flex;align-items:flex-start;gap:6px;flex:none}
+.bonus-plus{font-weight:900;font-size:1.3rem;color:var(--accent);line-height:44px}
+.bonus-ball-col{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.bonus-label{font-size:.72rem;font-weight:900;color:#ffd75e;letter-spacing:.08em;white-space:nowrap}
 .meta{color:var(--muted);font-size:.92rem}
 .btn{display:inline-block;background:linear-gradient(180deg,#ffd75e,var(--accent));color:#231a00;font-weight:800;border:none;border-radius:12px;padding:13px 22px;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 #a87a08,0 8px 18px rgba(245,185,33,.25);transition:transform .1s,box-shadow .1s,filter .15s}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
@@ -70,7 +74,7 @@ table.results th{color:var(--muted);font-weight:600}
 table.results tbody tr{transition:background .15s}
 table.results tbody tr:hover{background:rgba(167,139,250,.08)}
 .num-chip{display:inline-block;min-width:30px;text-align:center;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:2px 6px;margin:1px;font-weight:700}
-.num-chip.bonus{background:#3a2f08;border-color:#7a5c0d;color:#ffd75e}
+.num-chip.bonus{background:linear-gradient(180deg,#ffe9a8,#f5b921);border-color:#fff3c4;color:#231a00;box-shadow:0 0 8px rgba(245,185,33,.6);white-space:nowrap}
 .stats{display:flex;gap:24px;flex-wrap:wrap}
 .stats div{min-width:180px}
 .ad-slot{border:1px dashed var(--border);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:.85rem;margin:20px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
@@ -95,5 +99,5 @@ footer.site nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;align-it
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
 .reveal.in{opacity:1;transform:none}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
-@media(max-width:560px){.ball{width:38px;height:38px;font-size:.95rem}h1{font-size:1.55rem}.hero{padding:26px 18px}.hero h1{font-size:1.7rem}.lucky-day .big-ball{width:64px;height:64px;font-size:1.5rem}}
+@media(max-width:560px){.balls{gap:5px}.ball{width:32px;height:32px;font-size:.88rem}.bonus-plus{line-height:32px;font-size:1.05rem}.bonus-wrap{gap:4px}.line-num{width:100%}h1{font-size:1.55rem}.hero{padding:26px 18px}.hero h1{font-size:1.7rem}.lucky-day .big-ball{width:64px;height:64px;font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}

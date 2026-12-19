@@ -136,6 +136,7 @@
     picked.sort(function (a, b) { return a - b; });
     var extra = null;
     if (cfg.grand) extra = randBelow(7) + 1;
+    else if (cfg.bonus) extra = pool[randBelow(pool.length)]; // bonus from remaining pool
     return { nums: picked, extra: extra };
   }
 
@@ -170,9 +171,13 @@
     lines.forEach(function (line, li) {
       html += '<div class="line-row"><span class="line-num">Line ' + (li + 1) + '</span><span class="balls" style="margin:0">'
         + line.nums.map(function (n) { var d = delay; delay += 90; return ball(n, null, d); }).join('')
-        + (cfg.grand ? '<span class="ball-label">Grand</span>' + ball(line.extra, 'grand', delay) : '')
+        + ((cfg.grand || cfg.bonus)
+          ? '<span class="bonus-wrap"><span class="bonus-plus" aria-hidden="true">+</span><span class="bonus-ball-col">'
+            + ball(line.extra, cfg.grand ? 'grand' : 'bonus', delay)
+            + '<span class="ball-label bonus-label">★ ' + (cfg.grand ? 'Grand' : 'Bonus') + '</span></span></span>'
+          : '')
         + '</span></div>';
-      textLines.push(line.nums.join(' ') + (cfg.grand ? ' + Grand ' + line.extra : ''));
+      textLines.push(line.nums.join(' ') + (cfg.grand ? ' + Grand ' + line.extra : cfg.bonus ? ' + Bonus ' + line.extra : ''));
     });
     if (cfg.goldBall) {
       var gb = goldBall();
