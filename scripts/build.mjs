@@ -362,10 +362,7 @@ await writePage('contact', layout({
 }));
 
 // ---- Tip page ----
-// TIP LINKS: Ansh has no tip account yet. When he creates one, replace the
-// href="#" placeholders below with his real URLs (Buy Me a Coffee / Ko-fi /
-// PayPal.me) and remove the data-tip-placeholder attributes + "coming soon"
-// notes, then rebuild. Do not invent an account URL.
+// Real Buy Me a Coffee link (created Dec 19, 2026): buymeacoffee.com/maxwinningnumbers
 await writePage('tip', layout({
   title: 'Won Something? Tip Me a Coffee ☕ | MaxWinningNumbers.com',
   desc: 'If MaxWinningNumbers.com helped you win — or you just enjoy the fresh numbers — buy the site a coffee. Thank you!',
@@ -375,20 +372,8 @@ await writePage('tip', layout({
 <p class="lede">If our fresh numbers helped you win — a jackpot, a free play, even just bragging rights — or you simply enjoy checking results here, you can say thanks with a coffee. It keeps the site free, fast and ad-light for everyone. 💛</p></div>
 <div class="tip-options">
 <div class="tip-card reveal"><span class="emoji" aria-hidden="true">☕</span><h3>Buy Me a Coffee</h3>
-<p class="meta">The classic. One coffee, no account needed, takes 30 seconds.</p>
-<!-- TODO(Ansh): replace href="#" with your buymeacoffee.com link -->
-<a class="btn lucky" href="#" data-tip-placeholder="buymeacoffee" rel="noopener">☕ Buy me a coffee</a>
-<span class="soon">Link coming soon — setting this up!</span></div>
-<div class="tip-card reveal"><span class="emoji" aria-hidden="true">🍵</span><h3>Ko-fi</h3>
-<p class="meta">Prefer Ko-fi? Same idea — a small tip, big smile.</p>
-<!-- TODO(Ansh): replace href="#" with your ko-fi.com link -->
-<a class="btn lucky" href="#" data-tip-placeholder="kofi" rel="noopener">🍵 Tip on Ko-fi</a>
-<span class="soon">Link coming soon — setting this up!</span></div>
-<div class="tip-card reveal"><span class="emoji" aria-hidden="true">💸</span><h3>PayPal</h3>
-<p class="meta">Old school? A PayPal.me tip works just as well.</p>
-<!-- TODO(Ansh): replace href="#" with your paypal.me link -->
-<a class="btn lucky" href="#" data-tip-placeholder="paypal" rel="noopener">💸 Tip via PayPal</a>
-<span class="soon">Link coming soon — setting this up!</span></div>
+<p class="meta">One coffee, no account needed, takes 30 seconds. Every tip goes straight to keeping MaxWinningNumbers running.</p>
+<a class="btn lucky" href="https://buymeacoffee.com/maxwinningnumbers" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
 </div>
 <section class="card reveal"><h2>🙏 Thank you, truly</h2>
 <p>This site is a one-person project from Cornwall, Ontario. Every coffee goes toward keeping the results updated, the generators fresh, and the hosting bills paid — so the next person checking their numbers at 10:31 p.m. gets them fast and free.</p>
