@@ -10,10 +10,12 @@ maintain the data and pages.
 - `index.html` — homepage (generated)
 - `<game>-winning-numbers/index.html` — results page per game (generated)
 - `<game>-generator/index.html` — generator page per game (generated)
+- `guides/` + `guides/<slug>/` — original long-form guides (generated from `scripts/guides.mjs`)
 - `about/`, `privacy-policy/`, `contact/`, `404.html` (generated)
 - `data/<game>.json` — full draw history per game (compact JSON)
 - `assets/style.css`, `assets/app.js` — design + generator logic
 - `scripts/games.mjs` — game rules/config
+- `scripts/guides.mjs` — guide article content (facts checked vs official operator pages)
 - `scripts/update-results.mjs` — fetches latest history from the Lottizen
   Hugging Face dataset, validates, merges into `data/` (never removes draws)
 - `scripts/build.mjs` — regenerates all HTML pages + sitemap from `data/`

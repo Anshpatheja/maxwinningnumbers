@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GAMES, SITE } from './games.mjs';
+import { GUIDES } from './guides.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -93,6 +94,7 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 <a class="game-btn" href="/lotto-6-49-winning-numbers/">Lotto 6/49</a>
 <a class="game-btn" href="/daily-grand-winning-numbers/">Daily Grand</a>
 <a class="game-btn" href="/generators/">🎲 Generators</a>
+<a class="game-btn" href="/guides/">📚 Guides</a>
 <a href="/about/">About</a>
 <a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
 </nav>
@@ -102,7 +104,7 @@ ${body}
 </div></main>
 <footer class="site"><div class="wrap">
 <nav>
-<a href="/">Home</a><a href="/generators/">Generators</a><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Responsible Play</a><a href="/contact/">Contact</a><a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
+<a href="/">Home</a><a href="/generators/">Generators</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Responsible Play</a><a href="/contact/">Contact</a><a class="tip-link" href="/tip/">☕ Tip me a coffee</a>
 </nav>
 <p><strong>Unofficial site.</strong> MaxWinningNumbers.com is an independent informational website. It is not affiliated with, endorsed by, or connected to OLG, the Interprovincial Lottery Corporation, BCLC, WCLC, Loto-Québec, Atlantic Lottery, or any lottery operator. Game names are used for identification only. Always verify winning numbers with the official lottery operator before claiming a prize. We do not sell lottery tickets.</p>
 <p>19+ only (18+ in some provinces). Play responsibly — lottery games are entertainment, not a way to make money. If gambling stops being fun, visit <a href="https://www.responsiblegambling.org" rel="noopener">responsiblegambling.org</a> for help.</p>
@@ -229,6 +231,13 @@ ${adSlot('homepage-mid')}
 <p>Most generators just spit out random numbers — including sets that already won. Ours check every generated set against the complete recorded history of that game and throw out anything that has ever been drawn. Your numbers are always a combination that has never come up in real life.</p>
 <p>Honest odds note: this does not improve your chance of winning. Every combination is equally likely in every draw, whether it won before or not. It's for players who simply prefer fresh, never-drawn numbers.</p>
 <p class="btnrow">${GAMES.map((g) => `<a class="game-btn" href="/${g.id}-generator/">🎲 ${esc(g.name)}</a>`).join('')}</p></section>
+<section class="card reveal"><h2>📚 Lottery Guides: How the Games Actually Work</h2>
+<p>New to Canadian lottery games, or curious what the Gold Ball Draw really is? Our guides explain each game in plain English — formats, draw days, prize structures and the honest odds — plus how to claim a prize and how our never-repeat generator works. No hype, no "systems", just how it works.</p>
+<div class="grid">${GUIDES.map((g) => `<div class="game-card"><h3><a href="/guides/${g.slug}/">${g.emoji} ${esc(g.title.split(':')[0])}</a></h3><p class="meta">${esc(g.desc)}</p><p class="meta">${g.minutes} min read</p></div>`).join('')}</div>
+<p class="btnrow"><a class="game-btn" href="/guides/">📚 Browse all guides</a></p></section>
+<section class="card reveal"><h2>🗓️ The Canadian Draw Week at a Glance</h2>
+<p>Canada's national games spread across the week: <strong>Daily Grand</strong> on Monday and Thursday, <strong>Lotto Max</strong> on Tuesday and Friday, and <strong>Lotto 6/49</strong> on Wednesday and Saturday — all drawn in the evening, with ticket sales closing around 10:30 p.m. Eastern Time. Regional games mostly ride along on the same nights: the provincial 49 games draw with Lotto 6/49 on Wednesday and Saturday, Western Max with Lotto Max on Tuesday and Friday, and Ontario's Lottario on Saturday. Results on this site update automatically after every draw, and each game page shows the next draw date so you always know when to check back.</p>
+<p>Reading a result is simple once you know the parts: the main numbers are the ones that decide the jackpot, the gold <strong>Bonus</strong> ball only upgrades certain secondary prizes, and Daily Grand's teal <strong>Grand Number</strong> comes from its own little pool of 1 to 7. If you think you have won, sign your ticket and verify through your provincial lottery corporation — our <a href="/guides/how-to-claim-a-lottery-prize-in-canada/">prize-claiming guide</a> walks through where to go for each prize size.</p></section>
 <section class="faq reveal"><h2>Frequently Asked Questions</h2>
 <details><summary>When are the winning numbers updated?</summary><p>Results are updated automatically after every draw. Lotto Max draws Tuesday and Friday, Lotto 6/49 Wednesday and Saturday, and Daily Grand Monday and Thursday, all in the evening (around 10:30 p.m. ET).</p></details>
 <details><summary>Can the generator predict winning numbers?</summary><p>No. Lottery draws are random and independently audited. No generator, pattern or system can predict them. Our generator only guarantees your set has never been drawn before.</p></details>
@@ -243,6 +252,13 @@ ${adSlot('homepage-mid')}
       ['Can the generator predict winning numbers?', 'No. Lottery draws are random and independently audited. Our generator only guarantees your set has never been drawn before.'],
     ])],
   }));
+}
+
+const GAME_GUIDE = { 'lotto-max': 'how-lotto-max-works', 'lotto-6-49': 'how-lotto-6-49-works', 'daily-grand': 'daily-grand-and-regional-games' };
+function gameGuideLinks(game) {
+  const slug = GAME_GUIDE[game.id] || 'daily-grand-and-regional-games';
+  const guide = GUIDES.find((g) => g.slug === slug);
+  return `<a href="/guides/${slug}/">${guide.emoji} ${esc(guide.title.split(':')[0])}</a> · <a href="/guides/how-to-claim-a-lottery-prize-in-canada/">💵 How to claim a lottery prize in Canada</a> · <a href="/guides/how-our-never-repeat-generator-works/">🎲 How our never-repeat generator works</a> · <a href="/guides/responsible-play-guide/">🧭 Responsible play guide</a>`;
 }
 
 // ---- Per-game pages ----
@@ -270,7 +286,10 @@ ${adSlot(game.id + '-mid')}
 ${resultsTable(game)}</section>
 ${hotCold(game)}
 <section class="card"><h2>How to Play ${esc(game.name)}</h2><p>${esc(game.howTo)}</p>
-<p><strong>Jackpot odds:</strong> ${esc(game.odds)}. <strong>Operator:</strong> ${esc(game.operator)}.</p></section>
+<p><strong>Jackpot odds:</strong> ${esc(game.odds)}. <strong>Operator:</strong> ${esc(game.operator)} · <strong>Region:</strong> ${esc(game.region)} · <strong>Draws:</strong> every ${esc(game.drawDaysLabel)} evening.</p>
+<h3>How to read the ${esc(game.name)} results above</h3>
+<p>The ${game.pick} main numbers are shown as coloured balls; ${game.grand ? 'the teal Grand Number comes from a separate pool of 1 to 7 and only matches the Grand Number on your ticket — it is not a bonus ball and cannot substitute for a main number' : 'the gold Bonus ball is drawn from the numbers remaining after the main draw and only matters for the secondary prize tiers that include it — matching the bonus alone does not win the jackpot'}. Your matches must all appear on a single line of your ticket. ${game.goldBall ? 'Lotto 6/49 tickets also carry a 10-digit Gold Ball Draw Number for the separate Gold Ball Draw, which guarantees a $1 million or jackpot winner every draw; that result is published by the official operators. ' : ''}The past-results table lists the most recent 50 draws, newest first, and the hot/cold statistics below it are calculated from the full ${count.toLocaleString('en-CA')}-draw history on this page (${esc(game.historySince)} to ${shortDate(date)}). Past frequency is trivia, not a forecast: every draw is independent and every combination is equally likely.</p>
+<p>If your numbers match, sign your ticket right away and verify the win with ${esc(game.operator)} before claiming — prizes are generally claimed within one year of the draw date. Our guides explain the details: ${gameGuideLinks(game)}</p></section>
 <section class="faq"><h2>${esc(game.name)} FAQ</h2>
 ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 </section>
@@ -291,6 +310,9 @@ ${adSlot(game.id + '-gen')}
 <p class="meta">${fmtDate(date)} · Next draw ${fmtDate(nextDraw(game))}</p>
 ${balls(nums, bonus, game)}
 <p class="btnrow"><a class="game-btn" href="/${game.id}-winning-numbers/">📜 Past ${esc(game.name)} results, hot/cold stats &amp; how to play</a></p></section>
+<section class="card"><h2>Why "never drawn before"?</h2>
+<p>Most generators can hand you a set that already won years ago. This one checks every set against all ${count.toLocaleString('en-CA')} recorded ${esc(game.name)} draws and redraws anything that matches a past winner, so your numbers are always a combination that has never come up in real life. It is a preference many players enjoy — and, honestly, that is all it is: past draws do not influence future ones, so excluding them does not change your odds of ${esc(game.odds)} for the jackpot.</p>
+<p>Curious about the method, the data, and the limits? Read ${gameGuideLinks(game)}.</p></section>
 ${otherGames(game)}`;
   await writePage(`${game.id}-generator`, layout({
     title: `${game.name} Number Generator — Fresh Numbers That Never Won Before`,
@@ -318,8 +340,55 @@ ${adSlot('generators-top')}
 <div class="grid">${cards}</div>
 <section class="card reveal"><h2>How the fresh-number rule works</h2>
 <p>Most generators can hand you a set that already won. Ours load the recorded history of each game, generate a set with secure random selection, and reject it if it exactly matches any past winning set. Repeats of your own generated picks are allowed — only real past winners are blocked.</p>
-<p class="meta">Honest odds note: excluding past winners does not improve your chance of winning. Every combination is equally likely in every draw. 19+ (18+ in some provinces) — play responsibly.</p></section>`,
+<p class="meta">Honest odds note: excluding past winners does not improve your chance of winning. Every combination is equally likely in every draw. 19+ (18+ in some provinces) — play responsibly.</p>
+<p><a href="/guides/how-our-never-repeat-generator-works/">📚 Read the full explanation: how the never-repeat generator works</a> · <a href="/guides/responsible-play-guide/">🧭 Responsible play guide</a></p></section>`,
   }));
+}
+
+
+// ---- Guides ----
+{
+  const cards = GUIDES.map((g) => `<div class="game-card reveal"><h3><a href="/guides/${g.slug}/">${g.emoji} ${esc(g.title)}</a></h3>
+<p class="meta">${esc(g.desc)}</p><p class="meta">${g.minutes} min read</p>
+<p class="btnrow"><a class="game-btn" href="/guides/${g.slug}/">Read the guide</a></p></div>`).join('');
+  await writePage('guides', layout({
+    title: 'Canadian Lottery Guides — How the Games, Odds and Prize Claims Work | MaxWinningNumbers',
+    desc: 'Plain-English guides to Canadian lottery games: how Lotto Max, Lotto 6/49 and Daily Grand work, how to claim a prize, how our never-repeat generator works, and responsible play.',
+    canonical: '/guides/',
+    schema: breadcrumbSchema([['Home', '/'], ['Guides', '/guides/']]),
+    body: `<p class="meta"><a href="/">Home</a> › Guides</p>
+<h1>📚 Canadian Lottery Guides</h1>
+<p class="lede">How the games actually work — formats, draw days, prize structures and the honest odds — plus how to claim a prize in Canada and how our never-repeat number generator works. Written in plain English, checked against official operator sources, with no "winning systems" and no hype.</p>
+${adSlot('guides-top')}
+<div class="grid">${cards}</div>
+<section class="card reveal"><h2>Start here if you are new</h2>
+<p>If you only read two, make it <a href="/guides/how-lotto-max-works/">How Lotto Max Works</a> — Canada's biggest game, including the MaxMillions and MaxPlus prizes most explanations skip — and the <a href="/guides/responsible-play-guide/">Responsible Play Guide</a>, which puts the jackpot odds in plain terms and lists free, confidential help lines for every province. Already holding a winning ticket? Go straight to <a href="/guides/how-to-claim-a-lottery-prize-in-canada/">How to Claim a Lottery Prize in Canada</a> and mind the one-year deadline.</p>
+<p class="meta">These guides are general information from an unofficial site. Game rules can change; your regional lottery corporation's official game conditions are always the final word.</p></section>`,
+  }));
+  for (const g of GUIDES) {
+    const others = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+    await writePage(`guides/${g.slug}`, layout({
+      title: `${g.title} | MaxWinningNumbers`,
+      desc: g.desc,
+      canonical: `/guides/${g.slug}/`,
+      schema: [
+        breadcrumbSchema([['Home', '/'], ['Guides', '/guides/'], [g.title.split(':')[0], `/guides/${g.slug}/`]]),
+        { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, inLanguage: 'en-CA', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: `${SITE.domain}/guides/${g.slug}/` },
+      ],
+      body: `<p class="meta"><a href="/">Home</a> › <a href="/guides/">Guides</a> › ${esc(g.title.split(':')[0])}</p>
+<article class="guide">
+<h1>${g.emoji} ${esc(g.title)}</h1>
+<p class="meta">${g.minutes} min read · Independent guide — not affiliated with any lottery operator. Always verify rules and results with your regional lottery corporation.</p>
+${g.body}
+</article>
+${adSlot('guide-' + g.slug)}
+<section class="card reveal"><h2>Keep exploring</h2>
+<p class="btnrow">${g.related.map(([href, label]) => `<a class="game-btn" href="${href}">${esc(label)}</a>`).join('')}</p>
+<h3>More guides</h3>
+<ul>${others.map((o) => `<li><a href="/guides/${o.slug}/">${o.emoji} ${esc(o.title)}</a></li>`).join('')}</ul>
+<p><a href="/guides/">📚 All guides</a> · <a href="/">🏆 Latest winning numbers</a> · <a href="/generators/">🎲 Fresh number generators</a></p></section>`,
+    }));
+  }
 }
 
 // ---- Static pages ----
@@ -331,7 +400,9 @@ await writePage('about', layout({
 <p>MaxWinningNumbers.com is an independent Canadian lottery information site. We publish the latest winning numbers, past results and number statistics for Canada's national and provincial draw games, and we build generators with one rule: <strong>never give you a set of numbers that has already won</strong>.</p>
 <p>Our history files cover ${totalDraws.toLocaleString('en-CA')} draws across 10 games — Lotto 6/49 back to its first draw in 1982, Lotto Max back to 2009, and more. Results update automatically after every draw.</p>
 <p>We are not a lottery operator, we don't sell tickets, and we can't predict draws — nobody can. Draws are random and independently audited. Excluding past winners is a preference for players who like fresh numbers; it does not change the odds.</p>
-<p>This site is not affiliated with OLG, the Interprovincial Lottery Corporation, BCLC, WCLC, Loto-Québec or Atlantic Lottery. Always verify winning numbers with the official operator.</p>`,
+<p>Beyond results, we publish plain-English <a href="/guides/">guides</a> to how Canada's lottery games work — Lotto Max's MaxMillions and MaxPlus prizes, Lotto 6/49's Gold Ball Draw, Daily Grand's prize for life, the regional games, how to claim a prize in Canada, and an honest responsible-play guide with provincial help lines. We state the real odds on every page, because players deserve straight information: no generator or pattern can predict a draw, and ours does not claim to.</p>
+<p>This site is not affiliated with OLG, the Interprovincial Lottery Corporation, BCLC, WCLC, Loto-Québec or Atlantic Lottery. Always verify winning numbers with the official operator.</p>
+<p class="btnrow"><a class="game-btn" href="/guides/">📚 Read the guides</a><a class="game-btn" href="/generators/">🎲 Try a generator</a><a class="game-btn" href="/">🏆 Latest winning numbers</a></p>`,
 }));
 
 await writePage('privacy-policy', layout({
@@ -415,7 +486,7 @@ const lastmodFor = (u) => {
   const g = GAMES.find((x) => u.startsWith(`/${x.id}-`));
   return g ? latest(g)[0] : today;
 };
-const urls = ['/', '/generators/', '/about/', '/privacy-policy/', '/terms/', '/contact/', '/tip/',
+const urls = ['/', '/generators/', '/guides/', ...GUIDES.map((g) => `/guides/${g.slug}/`), '/about/', '/privacy-policy/', '/terms/', '/contact/', '/tip/',
   ...GAMES.flatMap((g) => [`/${g.id}-winning-numbers/`, `/${g.id}-generator/`])];
 await writeFile(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
